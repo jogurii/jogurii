@@ -1,0 +1,19 @@
+username: jogurii
+theme: pixel
+sections:
+  - stats
+  - activity
+  - stack
+stack:
+  - python
+  - typescript
+  - javascript
+  - react
+  - vite
+  - tailwindcss
+  - capacitor
+  - c
+  - roblox
+  - blender
+  - ffmpeg
+  - opencv
