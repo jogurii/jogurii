@@ -1,0 +1,43 @@
+{
+  "user": "jogurii",
+  "theme": "day",
+  "other": "iru9o",
+  "title": "JKS.AR",
+  "tagline": [
+    "MOTION GRAPHICS, ROBLOX TOOLS AND WEB APPS,",
+    "BUILT IN THE SUN."
+  ],
+  "banner_alt": "A boy holding a starfruit stands in the sea on a sunny day, looking at the reflection of a city at night. Links to iru9o, the night side.",
+  "repos": [
+    {
+      "name": "kinearc",
+      "desc": "RENDERS 4K MOTION GRAPHICS STRAIGHT FROM CODE."
+    },
+    {
+      "name": "roblox-forge",
+      "desc": "MY ASSET PIPELINE FOR BUILDING ROBLOX GAMES."
+    },
+    {
+      "name": "Andrula",
+      "desc": "RECONCILES ACCOUNTING LEDGERS WITHOUT LEAVING THE BROWSER."
+    },
+    {
+      "name": "UniBee",
+      "desc": "FINDS AND TICKETS EVENTS ON ANDROID AND IOS."
+    }
+  ],
+  "stack": [
+    "python",
+    "typescript",
+    "javascript",
+    "react",
+    "vite",
+    "tailwindcss",
+    "capacitor",
+    "c",
+    "roblox",
+    "blender",
+    "ffmpeg",
+    "opencv"
+  ]
+}
