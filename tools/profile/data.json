@@ -1848,8 +1848,8 @@
 ],
 [
 "2026-12-18",
-3,
-2
+6,
+3
 ]
 ],
 "repos": {
@@ -1863,6 +1863,10 @@
 },
 "IndoEng-Dictionary": {
 "language": "C",
+"stars": 0
+},
+"jogurii.github.io": {
+"language": "JavaScript",
 "stars": 0
 },
 "kinearc": {
@@ -1879,19 +1883,19 @@
 }
 },
 "stars": 0,
-"public_repos": 6,
+"public_repos": 7,
 "languages": {
-"HTML": 317003,
-"JavaScript": 419333,
+"HTML": 320445,
+"JavaScript": 439011,
 "C": 154619,
 "Makefile": 3587,
+"CSS": 59934,
 "Python": 1168742,
-"CSS": 49963,
 "Luau": 33539,
 "TypeScript": 355083,
 "Java": 1294
 },
-"commits": 84,
+"commits": 87,
 "prs": 1,
 "issues": 0
 }
