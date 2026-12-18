@@ -14,7 +14,7 @@ def img(f, width, alt):
 def readme(cfg, files):
     other = cfg["other"]
     lines = ['<p align="center">',
-             f'<a href="https://github.com/{other}"><img src="./assets/banner.svg" width="100%" align="top" alt="{cfg["banner_alt"]}"></a>',
+             f'<a href="https://github.com/{other}">' + img("banner.svg", "100%", cfg["banner_alt"]) + "</a>",
              img(files["intro"], "100%", f'{cfg["title"].lower()}: {" ".join(cfg["tagline"]).capitalize()}'),
              img(files["h_projects"], "100%", "Projects")]
     cards = files["cards"]
