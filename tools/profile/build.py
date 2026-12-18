@@ -1,28 +1,34 @@
 import argparse, json, os
 from fetch import fetch
 from render import Page
+from mobile import MobilePage
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+
+
+def img(f, width, alt):
+    return (f'<picture><source media="(max-width: 600px)" srcset="./assets/m/{f}">'
+            f'<img src="./assets/{f}" width="{width}" align="top" alt="{alt}"></picture>')
 
 
 def readme(cfg, files):
     other = cfg["other"]
     lines = ['<p align="center">',
              f'<a href="https://github.com/{other}"><img src="./assets/banner.svg" width="100%" align="top" alt="{cfg["banner_alt"]}"></a>',
-             f'<img src="./assets/{files["intro"]}" width="100%" align="top" alt="{cfg["title"].lower()}: {" ".join(cfg["tagline"]).capitalize()}">',
-             f'<img src="./assets/{files["h_projects"]}" width="100%" align="top" alt="Projects">']
+             img(files["intro"], "100%", f'{cfg["title"].lower()}: {" ".join(cfg["tagline"]).capitalize()}'),
+             img(files["h_projects"], "100%", "Projects")]
     cards = files["cards"]
     for i in range(0, len(cards), 2):
         row = ""
         for repo, f in cards[i:i + 2]:
             url = repo.get("url") or f'https://github.com/{cfg["user"]}/{repo["name"]}'
-            row += f'<a href="{url}"><img src="./assets/{f}" width="50%" align="top" alt="{repo["name"]}: {repo["desc"].capitalize()}"></a>'
+            row += f'<a href="{url}">' + img(f, "50%", f'{repo["name"]}: {repo["desc"].capitalize()}') + "</a>"
         lines.append(row)
-    lines += [f'<img src="./assets/{files["h_stats"]}" width="100%" align="top" alt="Stats">',
-              f'<img src="./assets/{files["stats"]}" width="50%" align="top" alt="GitHub stats"><img src="./assets/{files["languages"]}" width="50%" align="top" alt="Top languages">',
-              f'<img src="./assets/{files["activity"]}" width="100%" align="top" alt="Contribution activity in the last 12 months">',
-              f'<img src="./assets/{files["inventory"]}" width="100%" align="top" alt="Tools I use">',
-              f'<a href="https://github.com/{other}"><img src="./assets/{files["footer"]}" width="100%" align="top" alt="Links to {other}, the other side."></a>',
+    lines += [img(files["h_stats"], "100%", "Stats"),
+              img(files["stats"], "50%", "GitHub stats") + img(files["languages"], "50%", "Top languages"),
+              img(files["activity"], "100%", "Contribution activity"),
+              img(files["inventory"], "100%", "Tools I use"),
+              f'<a href="https://github.com/{other}">' + img(files["footer"], "100%", f"Links to {other}, the other side.") + "</a>",
               "</p>", ""]
     return "\n".join(lines)
 
@@ -38,6 +44,7 @@ if __name__ == "__main__":
     json.dump(data, open(os.path.join(root, "tools", "profile", "data.json"), "w"), indent=0)
     cfg["out"] = os.path.join(root, "assets")
     files = Page(cfg, data).build()
+    MobilePage(dict(cfg, out=os.path.join(cfg["out"], "m")), data).build()
     open(os.path.join(root, "README.md"), "w", encoding="utf-8", newline="\n").write(readme(cfg, files))
     print(json.dumps({"user": cfg["user"], "contributions": sum(d[1] for d in data["days"]), "commits": data["commits"],
                       "repos": data["public_repos"], "files": len(os.listdir(cfg["out"]))}))
